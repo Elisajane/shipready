@@ -1,0 +1,45 @@
+modules:
+  jira:issuePanel:
+    - key: shipready-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ShipReady
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: shipready-launch-board
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ShipReady Launch Board
+  trigger:
+    - key: shipready-issue-updated
+      function: on-issue-updated
+      events:
+        - avi:jira:updated:issue
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-issue-updated
+      handler: index.onIssueUpdated
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+    - read:graph:issue:jira
+    - read:graph:issue-comment:jira
+    - read:graph:goal:atlassian
+    - read:graph:user:atlassian
+    - read:graph:pull-request:external
+    - read:graph:deployment:external
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/b648e760-1e80-45b7-8234-2923d154a133

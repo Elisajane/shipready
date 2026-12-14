@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "description": "ShipReady \u2014 launch confidence for Jira. Readiness scores for epics built from live Jira data plus connected context from the Atlassian Teamwork Graph.",
+  "license": "MIT",
+  "name": "shipready",
+  "private": true,
+  "scripts": {
+    "test": "node --test test-scoring.mjs test-backend.mjs"
+  },
+  "version": "1.0.0"
+}
